@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243A">
+    <meta name="description" content="The Gitega Connect administrator dashboard.">
+    <title>Administrator Dashboard | Gitega Connect</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page dashboard-page">
+    <p id="access-status" class="dashboard-loading" role="status" aria-live="polite">Checking administrator access...</p>
+
+    <div class="dashboard-shell" id="dashboard-app" hidden>
+        <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Close navigation"></button>
+        <aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="Administrator navigation">
+            <a class="brand" href="index.html" aria-label="Gitega Connect home">
+                <span class="brand-mark" aria-hidden="true">GC</span>
+                <span>Gitega <strong>Connect</strong></span>
+            </a>
+            <p class="sidebar-caption">ADMIN CONSOLE</p>
+
+            <nav class="dashboard-navigation" aria-label="Dashboard sections">
+                <button class="nav-item is-active" type="button" data-view="overview" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">O</span>Overview
+                </button>
+                <button class="nav-item" type="button" data-view="listings">
+                    <span class="nav-icon" aria-hidden="true">L</span>All Listings
+                </button>
+                <button class="nav-item" type="button" data-view="add">
+                    <span class="nav-icon" aria-hidden="true">+</span>Add New Listing
+                </button>
+                <button class="nav-item" type="button" data-view="categories">
+                    <span class="nav-icon" aria-hidden="true">C</span>Categories
+                </button>
+                <button class="nav-item" type="button" data-view="availability">
+                    <span class="nav-icon" aria-hidden="true">A</span>Availability Calendar
+                </button>
+                <button class="nav-item" type="button" data-view="bookings">
+                    <span class="nav-icon" aria-hidden="true">B</span>Booking Requests
+                </button>
+                <button class="nav-item" type="button" data-view="settings">
+                    <span class="nav-icon" aria-hidden="true">S</span>Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a class="public-site-link" href="index.html">View public website</a>
+                <button class="sidebar-logout logout-button" type="button">Sign out</button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar">
+                    <span aria-hidden="true">☰</span>
+                    <span class="visually-hidden">Open navigation</span>
+                </button>
+                <div class="topbar-title">
+                    <p class="topbar-kicker">GITEGA CONNECT</p>
+                    <h1 id="view-heading">Overview</h1>
+                </div>
+                <div class="topbar-user">
+                    <span class="user-avatar" aria-hidden="true">A</span>
+                    <span id="topbar-email">Administrator</span>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <p id="dashboard-message" class="dashboard-message" role="status" aria-live="polite" hidden></p>
+
+                <section class="dashboard-view" id="view-overview" aria-labelledby="overview-title">
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow">YOUR MARKETPLACE AT A GLANCE</p>
+                            <h2 id="overview-title">Overview</h2>
+                            <p>Live listing totals from your Supabase database.</p>
+                        </div>
+                        <button class="secondary-button" type="button" data-action="refresh">Refresh data</button>
+                    </div>
+
+                    <div class="stats-grid" aria-live="polite">
+                        <article class="stat-card">
+                            <span class="stat-label">Total listings</span>
+                            <strong class="stat-value" id="stat-total">-</strong>
+                            <span class="stat-note">All accessible records</span>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Published</span>
+                            <strong class="stat-value" id="stat-published">-</strong>
+                            <span class="stat-note">Visible on the marketplace</span>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Pending</span>
+                            <strong class="stat-value" id="stat-pending">-</strong>
+                            <span class="stat-note">Awaiting publication</span>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Drafts</span>
+                            <strong class="stat-value" id="stat-draft">-</strong>
+                            <span class="stat-note">Not yet published</span>
+                        </article>
+                    </div>
+
+                    <section class="dashboard-panel" aria-labelledby="recent-listings-title">
+                        <div class="panel-heading">
+                            <div>
+                                <h3 id="recent-listings-title">Listings</h3>
+                                <p>Your listings as returned from Supabase.</p>
+                            </div>
+                            <button class="inline-button" type="button" data-view="listings">View all</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="listing-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Image</th>
+                                        <th scope="col">Title</th>
+                                        <th scope="col">Category</th>
+                                        <th scope="col">Price</th>
+                                        <th scope="col">Location</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-listings-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="dashboard-view" id="view-listings" aria-labelledby="listings-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow">MARKETPLACE RECORDS</p>
+                            <h2 id="listings-title">All Listings</h2>
+                            <p>Review and manage listings stored in Supabase.</p>
+                        </div>
+                        <button class="primary-button compact-button" type="button" data-view="add">Add New Listing</button>
+                    </div>
+
+                    <div class="listing-toolbar">
+                        <label class="search-control">
+                            <span class="visually-hidden">Search listings</span>
+                            <input id="listing-search" type="search" placeholder="Search title, location or category">
+                        </label>
+                        <label>
+                            <span class="visually-hidden">Filter by category</span>
+                            <select id="listing-category-filter">
+                                <option value="all">All categories</option>
+                                <option value="cars">Car rentals</option>
+                                <option value="hotels">Hotels</option>
+                                <option value="houses">Houses and apartments</option>
+                                <option value="land">Land</option>
+                                <option value="moto">Motorcycle transport</option>
+                                <option value="delivery">Delivery</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="visually-hidden">Filter by status</span>
+                            <select id="listing-status-filter">
+                                <option value="all">All statuses</option>
+                                <option value="published">Published</option>
+                                <option value="pending">Pending</option>
+                                <option value="draft">Draft</option>
+                            </select>
+                        </label>
+                        <button class="secondary-button" type="button" data-action="refresh">Refresh</button>
+                    </div>
+
+                    <section class="dashboard-panel">
+                        <div class="table-wrap">
+                            <table class="listing-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Image</th>
+                                        <th scope="col">Title</th>
+                                        <th scope="col">Category</th>
+                                        <th scope="col">Price</th>
+                                        <th scope="col">Location</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="listings-table-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="dashboard-view" id="view-add" aria-labelledby="form-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow">MARKETPLACE RECORDS</p>
+                            <h2 id="form-title">Add New Listing</h2>
+                            <p>Enter listing details and choose whether to publish now or leave it pending.</p>
+                        </div>
+                    </div>
+
+                    <section class="dashboard-panel form-panel">
+                        <form id="listing-form" class="listing-form">
+                            <div class="form-grid">
+                                <label class="field-group">
+                                    <span>Title</span>
+                                    <input id="listing-title" name="title" type="text" maxlength="180" required>
+                                </label>
+                                <label class="field-group">
+                                    <span>Category</span>
+                                    <select id="listing-category" name="category" required>
+                                        <option value="cars">Car rentals</option>
+                                        <option value="hotels">Hotels</option>
+                                        <option value="houses">Houses and apartments</option>
+                                        <option value="land">Land for sale</option>
+                                        <option value="moto">Motorcycle transport</option>
+                                        <option value="delivery">Delivery services</option>
+                                    </select>
+                                </label>
+                                <label class="field-group">
+                                    <span>Price</span>
+                                    <input id="listing-price" name="price" type="number" min="0" step="any" required>
+                                </label>
+                                <label class="field-group">
+                                    <span>Currency</span>
+                                    <select id="listing-currency" name="currency" required>
+                                        <option value="BIF">BIF</option>
+                                        <option value="USD">USD</option>
+                                        <option value="EUR">EUR</option>
+                                    </select>
+                                </label>
+                                <label class="field-group field-wide">
+                                    <span>Description</span>
+                                    <textarea id="listing-description" name="description" rows="4" maxlength="5000" required></textarea>
+                                </label>
+                                <label class="field-group">
+                                    <span>Location</span>
+                                    <input id="listing-location" name="location" type="text" maxlength="240" required>
+                                </label>
+                                <label class="field-group">
+                                    <span>WhatsApp number</span>
+                                    <input id="listing-whatsapp" name="whatsapp" type="tel" maxlength="40" required>
+                                </label>
+                                <label class="field-group field-wide">
+                                    <span>Listing image</span>
+                                    <input id="listing-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+                                    <small>JPEG, PNG or WebP. Maximum file size: 5 MB.</small>
+                                </label>
+                                <div class="image-preview-wrap field-wide" id="image-preview-wrap" hidden>
+                                    <img id="image-preview" alt="Listing image preview">
+                                    <span id="image-preview-label"></span>
+                                </div>
+                                <label class="field-group">
+                                    <span>Status</span>
+                                    <select id="listing-status" name="status" required>
+                                        <option value="pending">Pending</option>
+                                        <option value="published">Published</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="form-actions">
+                                <button class="primary-button" id="save-listing-button" type="submit">Save Listing</button>
+                                <button class="secondary-button" id="cancel-edit-button" type="button" hidden>Cancel edit</button>
+                            </div>
+                        </form>
+                    </section>
+                </section>
+
+                <section class="dashboard-view" id="view-categories" aria-labelledby="categories-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow">MARKETPLACE ORGANIZATION</p>
+                            <h2 id="categories-title">Categories</h2>
+                            <p>Listing totals by the six marketplace categories.</p>
+                        </div>
+                    </div>
+                    <div class="categories-grid" id="categories-grid"></div>
+                </section>
+
+                <section class="dashboard-view" id="view-availability" aria-labelledby="availability-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow">CAR AND HOTEL DATES</p>
+                            <h2 id="availability-title">Availability Calendar</h2>
+                            <p>Add or remove dates customers can request. Requests still need provider confirmation.</p>
+                        </div>
+                    </div>
+
+                    <section class="dashboard-panel form-panel">
+                        <form id="availability-form" class="listing-form">
+                            <div class="form-grid">
+                                <label class="field-group field-wide">
+                                    <span>Car or hotel listing</span>
+                                    <select id="availability-listing" required></select>
+                                </label>
+                                <label class="field-group">
+                                    <span>Available from</span>
+                                    <input id="availability-start" type="date" required>
+                                </label>
+                                <label class="field-group">
+                                    <span>Available through (inclusive)</span>
+                                    <input id="availability-end" type="date" required>
+                                </label>
+                            </div>
+                            <p class="field-help">Select the first and last available dates. Customer checkout or return dates are not included in the requested stay or rental.</p>
+                            <p id="availability-message" class="dashboard-message" role="status" aria-live="polite" hidden></p>
+                            <div class="form-actions">
+                                <button class="primary-button" id="save-availability-button" type="submit">Add available dates</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="dashboard-panel availability-ranges-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Current date ranges</h3>
+                                <p>Remove a range to make those dates unavailable.</p>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="listing-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Available from</th>
+                                        <th scope="col">Available through</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="availability-ranges-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="dashboard-view" id="view-bookings" aria-labelledby="bookings-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow">CUSTOMER INQUIRIES</p>
+                            <h2 id="bookings-title">Booking Requests</h2>
+                            <p>Review and manage requests submitted through published listings.</p>
+                        </div>
+                        <button class="secondary-button" id="refresh-bookings-button" type="button">Refresh requests</button>
+                    </div>
+
+                    <section class="dashboard-panel">
+                        <div class="listing-toolbar">
+                            <label>
+                                <span class="visually-hidden">Filter booking requests by status</span>
+                                <select id="booking-status-filter">
+                                    <option value="all">All statuses</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="listing-table booking-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Received</th>
+                                        <th scope="col">Listing</th>
+                                        <th scope="col">Customer</th>
+                                        <th scope="col">WhatsApp</th>
+                                        <th scope="col">Requested dates</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="booking-requests-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="dashboard-view" id="view-settings" aria-labelledby="settings-title" hidden>
+                    <div class="view-heading">
+                        <div>
+                            <p class="eyebrow">ACCOUNT</p>
+                            <h2 id="settings-title">Settings</h2>
+                            <p>Administrator account details and session controls.</p>
+                        </div>
+                    </div>
+                    <section class="dashboard-panel settings-panel">
+                        <div>
+                            <span class="stat-label">Administrator email</span>
+                            <strong id="administrator-email">-</strong>
+                        </div>
+                        <button class="secondary-button logout-button" type="button">Sign out</button>
+                    </section>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="admin-dashboard.js"></script>
+</body>
+</html>
