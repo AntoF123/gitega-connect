@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243A">
+    <meta name="description" content="Administrator sign in for Gitega Connect.">
+    <title>Administrator Sign In | Gitega Connect</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+    <header class="admin-header">
+        <a class="brand" href="index.html" aria-label="Gitega Connect home">
+            <span class="brand-mark" aria-hidden="true">GC</span>
+            <span>Gitega <strong>Connect</strong></span>
+        </a>
+        <a class="back-link" href="index.html">Back to website</a>
+    </header>
+
+    <main class="admin-layout">
+        <section class="admin-intro" aria-labelledby="intro-title">
+            <p class="eyebrow">GITEGA CONNECT ADMINISTRATION</p>
+            <h1 id="intro-title">Welcome back.</h1>
+            <p>Sign in with your administrator account to continue to the private workspace.</p>
+            <div class="intro-rule" aria-hidden="true"></div>
+            <p class="security-note">Administrator access is limited to accounts authorized in Supabase.</p>
+        </section>
+
+        <section class="login-card" aria-labelledby="login-title">
+            <div class="card-heading">
+                <p class="eyebrow">SECURE ACCESS</p>
+                <h2 id="login-title">Administrator sign in</h2>
+                <p>Enter the email and password for your administrator account.</p>
+            </div>
+
+            <form id="admin-login-form" novalidate>
+                <label for="admin-email">Email address</label>
+                <input
+                    id="admin-email"
+                    name="email"
+                    type="email"
+                    autocomplete="username"
+                    inputmode="email"
+                    required>
+
+                <label for="admin-password">Password</label>
+                <input
+                    id="admin-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required>
+
+                <p id="login-message" class="form-message" role="status" aria-live="polite" hidden></p>
+
+                <button class="primary-button" id="login-button" type="submit">Sign in</button>
+            </form>
+
+            <button class="text-link" id="forgot-password-button" type="button">Forgot your password?</button>
+
+            <p class="card-footnote">Your password is sent directly to Supabase Auth and is never saved by this page.</p>
+        </section>
+    </main>
+
+    <footer class="admin-footer">
+        <span>&copy; 2026 Gitega Connect</span>
+        <span>Connecting people with opportunities in Gitega.</span>
+    </footer>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
