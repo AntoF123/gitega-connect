@@ -6,9 +6,40 @@
     <meta name="theme-color" content="#10243A">
     <meta name="description" content="Discover local stays, property and services in Gitega, Burundi with GITEGA CONNECT." data-i18n-content="metaDescription">
     <title data-i18n="pageTitle">Gitega Connect | Discover Gitega</title>
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <nav class="site-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
+        <a class="brand" href="#home" aria-label="Gitega Connect home" data-i18n-aria="brandHome">
+            <span class="brand-mark" aria-hidden="true">GC</span>
+            <span>Gitega <strong>Connect</strong></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+            <span class="menu-toggle-label" data-i18n="menu">Menu</span>
+            <span class="menu-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="nav-links" id="primary-navigation">
+            <a href="#home" data-i18n="navHome">Home</a>
+            <a href="#cars" data-i18n="navCars">Cars</a>
+            <a href="#hotels" data-i18n="navHotels">Hotels</a>
+            <a href="#houses" data-i18n="navHouses">Houses</a>
+            <a href="#land" data-i18n="navLand">Land</a>
+            <a href="#moto-transport" data-i18n="navMoto">Moto transport</a>
+            <a href="#delivery" data-i18n="navDelivery">Delivery</a>
+            <a class="nav-contact" href="#contact" data-i18n="navContact">Contact</a>
+            <label class="language-select-wrap">
+                <span class="visually-hidden" data-i18n="languageLabel">Select language</span>
+                <select class="language-select" id="language-select" aria-label="Select language" data-i18n-aria="languageLabel">
+                    <option value="fr">Français</option>
+                    <option value="rn">Ikirundi</option>
+                    <option value="sw">Kiswahili</option>
+                    <option value="en">English</option>
+                </select>
+            </label>
+        </div>
+    </nav>
+
     <header class="hero" id="home">
         <img
             class="hero-image"
@@ -17,36 +48,6 @@
             aria-hidden="true"
             fetchpriority="high"
             decoding="async">
-        <nav class="site-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
-            <a class="brand" href="#home" aria-label="Gitega Connect home" data-i18n-aria="brandHome">
-                <span class="brand-mark" aria-hidden="true">GC</span>
-                <span>Gitega <strong>Connect</strong></span>
-            </a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-                <span class="menu-toggle-label" data-i18n="menu">Menu</span>
-                <span class="menu-toggle-icon" aria-hidden="true"></span>
-            </button>
-            <div class="nav-links" id="primary-navigation">
-                <a href="#home" data-i18n="navHome">Home</a>
-                <a href="#cars" data-i18n="navCars">Cars</a>
-                <a href="#hotels" data-i18n="navHotels">Hotels</a>
-                <a href="#houses" data-i18n="navHouses">Houses</a>
-                <a href="#land" data-i18n="navLand">Land</a>
-                <a href="#moto-transport" data-i18n="navMoto">Moto transport</a>
-                <a href="#delivery" data-i18n="navDelivery">Delivery</a>
-                <a class="nav-contact" href="#contact" data-i18n="navContact">Contact</a>
-                <label class="language-select-wrap">
-                    <span class="visually-hidden" data-i18n="languageLabel">Select language</span>
-                    <select class="language-select" id="language-select" aria-label="Select language" data-i18n-aria="languageLabel">
-                        <option value="fr">Français</option>
-                        <option value="rn">Ikirundi</option>
-                        <option value="sw">Kiswahili</option>
-                        <option value="en">English</option>
-                    </select>
-                </label>
-            </div>
-        </nav>
-
         <div class="header-content">
             <p class="eyebrow" data-i18n="heroEyebrow">YOUR LOCAL GUIDE TO GITEGA, BURUNDI</p>
             <h1><span class="hero-title-lead" data-i18n="heroTitleLead">Discover Gitega.</span><br><span data-i18n="heroTitleAccent">Connect with Opportunities.</span></h1>

@@ -98,9 +98,24 @@ const translations = {
         availabilityRangesLabel: "Dates disponibles :",
         bookingMessage: "Message (facultatif)",
         bookingSubmit: "Envoyer la demande",
-        bookingSubmitting: "Envoi en cours…",
-        bookingSuccess: "Votre demande a été envoyée. Le prestataire vous contactera.",
+        bookingSubmitting: "Envoi de votre demande…",
+        bookingSuccess: "Votre demande a bien été enregistrée. Elle n’est pas encore confirmée ; le prestataire vous contactera.",
         bookingFailure: "La demande n’a pas pu être envoyée. Veuillez réessayer plus tard.",
+        bookingClientValidation: "Veuillez remplir les champs obligatoires et corriger les informations indiquées.",
+        bookingInvalidDetails: "Vérifiez votre nom et les informations de la demande, puis réessayez.",
+        bookingInvalidPhone: "Saisissez un numéro WhatsApp valide (7 à 15 chiffres).",
+        bookingInvalidPreferredDate: "La date souhaitée n’est pas valide.",
+        bookingPreferredDatePast: "La date souhaitée ne peut pas être passée.",
+        bookingBothDates: "Choisissez une date de début et une date de fin.",
+        bookingInvalidDateRange: "La période demandée n’est pas valide. Vérifiez les dates de début et de fin.",
+        bookingStartDatePast: "La date de début ne peut pas être passée.",
+        bookingDateRangeUnsupported: "Les demandes de dates ne sont disponibles que pour les voitures, hôtels et maisons.",
+        bookingListingUnavailable: "Cette annonce n’est plus disponible. Actualisez la page et réessayez.",
+        bookingRateLimited: "Trop de demandes ont été envoyées. Veuillez patienter avant de réessayer.",
+        bookingRequestTooLarge: "Votre demande est trop longue. Réduisez le message et réessayez.",
+        bookingServerValidationError: "Le serveur n’a pas accepté ces informations. Vérifiez les champs et les dates.",
+        bookingServerFailure: "Le serveur n’a pas pu enregistrer votre demande. Veuillez réessayer plus tard.",
+        bookingNetworkFailure: "Impossible de joindre le service de réservation. Le statut de votre demande est incertain ; vérifiez auprès du prestataire avant de réessayer.",
         resultOne: "{count} annonce",
         resultMany: "{count} annonces"
     },
@@ -198,9 +213,24 @@ const translations = {
         availabilityRangesLabel: "Amatariki aboneka:",
         bookingMessage: "Ubutumwa (si ngombwa)",
         bookingSubmit: "Rungika ubusabe",
-        bookingSubmitting: "Biriko birarungikwa…",
-        bookingSuccess: "Ubusabe bwawe bwarungitswe. Uwatanze igikorwa azokwandikira.",
+        bookingSubmitting: "Turiko turarungika ubusabe bwawe…",
+        bookingSuccess: "Ubusabe bwawe bwakiriwe kandi burabitswe. Ntiburemezwa; uwutanga igikorwa azokwandikira.",
         bookingFailure: "Ubusabe ntibwashoboye kurungikwa. Subira ugerageze hanyuma.",
+        bookingClientValidation: "Uzuza ahasabwa kandi ukosore amakuru yerekanywe.",
+        bookingInvalidDetails: "Suzuma izina ryawe n’amakuru y’ubusabe, wongere ugerageze.",
+        bookingInvalidPhone: "Shiramwo inomero ya WhatsApp yemewe (imibare 7 gushika kuri 15).",
+        bookingInvalidPreferredDate: "Itariki wipfuza si yo.",
+        bookingPreferredDatePast: "Itariki wipfuza ntishobora kuba yararenganye.",
+        bookingBothDates: "Hitamwo itariki yo gutangura n’iyo kurangiza.",
+        bookingInvalidDateRange: "Ikiringo wasavye si co. Suzuma amatariki yo gutangura no kurangiza.",
+        bookingStartDatePast: "Itariki yo gutangura ntishobora kuba yararenganye.",
+        bookingDateRangeUnsupported: "Gusaba ikiringo c’amatariki bishoboka gusa ku modoka, amahoteri n’amazu.",
+        bookingListingUnavailable: "Iri tangazo ntirikiboneka. Subiramwo urupapuro wongere ugerageze.",
+        bookingRateLimited: "Uburinzi bwakiriye ubusabe bwinshi. Rindira gatoyi wongere ugerageze.",
+        bookingRequestTooLarge: "Ubutumwa ni burebure cane. Bugabanye wongere ugerageze.",
+        bookingServerValidationError: "Seriveri ntiyemeye ayo makuru. Suzuma ibisabwa n’amatariki.",
+        bookingServerFailure: "Seriveri ntiyashoboye kubika ubusabe bwawe. Subira ugerageze hanyuma.",
+        bookingNetworkFailure: "Ntitwashoboye gushika kuri serivisi yo gusaba kubika. Ntituzi neza uko ubusabe bwawe bwifashe; banza ubaze uwutanga igikorwa imbere yo gusubira kuburungika.",
         resultOne: "Itangazo {count}",
         resultMany: "Amatangazo {count}"
     },
@@ -298,9 +328,24 @@ const translations = {
         availabilityRangesLabel: "Tarehe zinazopatikana:",
         bookingMessage: "Ujumbe (si lazima)",
         bookingSubmit: "Tuma ombi",
-        bookingSubmitting: "Inatuma…",
-        bookingSuccess: "Ombi lako limetumwa. Mtoa huduma atawasiliana nawe.",
+        bookingSubmitting: "Tunatuma ombi lako…",
+        bookingSuccess: "Ombi lako limepokelewa na kuhifadhiwa. Bado halijathibitishwa; mtoa huduma atawasiliana nawe.",
         bookingFailure: "Ombi halikuweza kutumwa. Tafadhali jaribu tena baadaye.",
+        bookingClientValidation: "Jaza sehemu zinazohitajika na urekebishe taarifa zilizoangaziwa.",
+        bookingInvalidDetails: "Kagua jina lako na maelezo ya ombi, kisha ujaribu tena.",
+        bookingInvalidPhone: "Weka nambari halali ya WhatsApp (tarakimu 7 hadi 15).",
+        bookingInvalidPreferredDate: "Tarehe uliyochagua si sahihi.",
+        bookingPreferredDatePast: "Tarehe unayotaka haiwezi kuwa imepita.",
+        bookingBothDates: "Chagua tarehe ya kuanza na tarehe ya mwisho.",
+        bookingInvalidDateRange: "Kipindi ulichoomba si sahihi. Kagua tarehe za kuanza na mwisho.",
+        bookingStartDatePast: "Tarehe ya kuanza haiwezi kuwa imepita.",
+        bookingDateRangeUnsupported: "Maombi ya kipindi cha tarehe yanapatikana kwa magari, hoteli na nyumba pekee.",
+        bookingListingUnavailable: "Tangazo hili halipatikani tena. Onyesha upya ukurasa kisha ujaribu tena.",
+        bookingRateLimited: "Maombi mengi yametumwa. Tafadhali subiri kabla ya kujaribu tena.",
+        bookingRequestTooLarge: "Ombi lako ni refu sana. Fupisha ujumbe kisha ujaribu tena.",
+        bookingServerValidationError: "Seva haikukubali taarifa hizi. Kagua sehemu na tarehe.",
+        bookingServerFailure: "Seva haikuweza kuhifadhi ombi lako. Tafadhali jaribu tena baadaye.",
+        bookingNetworkFailure: "Hatukuweza kufikia huduma ya maombi. Hali ya ombi lako haijulikani; thibitisha na mtoa huduma kabla ya kujaribu tena.",
         resultOne: "Tangazo {count}",
         resultMany: "Matangazo {count}"
     },
@@ -398,9 +443,24 @@ const translations = {
         availabilityRangesLabel: "Available dates:",
         bookingMessage: "Message (optional)",
         bookingSubmit: "Send request",
-        bookingSubmitting: "Sending…",
-        bookingSuccess: "Your request was sent. The provider will contact you.",
+        bookingSubmitting: "Sending your request…",
+        bookingSuccess: "Your request was received and saved. It is not confirmed yet; the provider will contact you.",
         bookingFailure: "We could not send your request. Please try again later.",
+        bookingClientValidation: "Complete the required fields and correct any highlighted information.",
+        bookingInvalidDetails: "Check your name and request details, then try again.",
+        bookingInvalidPhone: "Enter a valid WhatsApp number (7 to 15 digits).",
+        bookingInvalidPreferredDate: "The requested date is invalid.",
+        bookingPreferredDatePast: "The requested date cannot be in the past.",
+        bookingBothDates: "Choose both a start date and an end date.",
+        bookingInvalidDateRange: "The requested date range is invalid. Check the start and end dates.",
+        bookingStartDatePast: "The start date cannot be in the past.",
+        bookingDateRangeUnsupported: "Date ranges are only supported for car, hotel, and house listings.",
+        bookingListingUnavailable: "This listing is no longer available. Refresh the page and try again.",
+        bookingRateLimited: "Too many requests have been sent. Please wait before trying again.",
+        bookingRequestTooLarge: "Your request is too long. Shorten the message and try again.",
+        bookingServerValidationError: "The server did not accept these details. Check the fields and dates.",
+        bookingServerFailure: "The server could not save your request. Please try again later.",
+        bookingNetworkFailure: "We could not reach the booking service. Your request's status is uncertain; check with the provider before retrying.",
         resultOne: "{count} listing",
         resultMany: "{count} listings"
     }
@@ -424,6 +484,30 @@ const englishCategoryNames = {
     moto: "motorcycle transport moto transport",
     delivery: "delivery services"
 };
+
+const bookingErrorTranslationKeys = Object.freeze({
+    "Invalid JSON": "bookingInvalidDetails",
+    "Request rejected": "bookingInvalidDetails",
+    "Invalid booking details": "bookingInvalidDetails",
+    "Invalid WhatsApp number": "bookingInvalidPhone",
+    "Invalid preferred date": "bookingInvalidPreferredDate",
+    "Preferred date must not be in the past": "bookingPreferredDatePast",
+    "Choose both start and end dates": "bookingBothDates",
+    "Choose a start and end date": "bookingBothDates",
+    "Invalid date range": "bookingInvalidDateRange",
+    "Start date must not be in the past": "bookingStartDatePast",
+    "Date ranges are only supported for car, hotel, and house listings": "bookingDateRangeUnsupported",
+    "Too many booking requests. Try again later.": "bookingRateLimited",
+    "Too many booking requests for this listing. Try again later.": "bookingRateLimited",
+    "Listing not available": "bookingListingUnavailable",
+    "Selected dates are not available": "availabilityUnavailable",
+    "Request too large": "bookingRequestTooLarge",
+    "Method not allowed": "bookingServerFailure",
+    "Origin not allowed": "bookingServerFailure",
+    "Booking service unavailable": "bookingServerFailure",
+    "Availability service unavailable": "bookingServerFailure",
+    "Could not save booking request": "bookingServerFailure"
+});
 
 let listings = [];
 
@@ -664,31 +748,88 @@ function createListingCard(listing) {
                 <label>${translate("bookingEndDate")}<input name="end_date" type="date" min="${new Date().toISOString().slice(0, 10)}" required></label>
                 <p class="availability-request-help">${translate("houseRentalDateHelp")}</p>`
             : `<label>${translate("preferredDate")}<input name="preferred_date" type="date"></label>`;
-    const bookingForm = `<form class="booking-form" aria-label="${escapeHtml(translate("bookingFormAria", { title: listing.title }))}" data-listing-id="${escapeHtml(listing.id)}" data-requires-availability="${requiresAvailability}" data-has-date-range="${requiresDateRange}">
+    const bookingForm = `<form class="booking-form" aria-label="${escapeHtml(translate("bookingFormAria", { title: listing.title }))}" data-listing-id="${escapeHtml(listing.id)}" data-requires-availability="${requiresAvailability}" data-has-date-range="${requiresDateRange}" novalidate>
                 <h4>${translate("requestBooking")}</h4>
                 <label>${translate("customerName")}<input name="customer_name" type="text" maxlength="120" autocomplete="name" required></label>
                 <label>${translate("customerWhatsApp")}<input name="customer_whatsapp" type="tel" maxlength="24" autocomplete="tel" inputmode="tel" required></label>
                 ${bookingDates}
                 <label>${translate("bookingMessage")}<textarea name="message" rows="3" maxlength="2000"></textarea></label>
                 <label class="booking-honeypot" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-                <p class="booking-message" data-booking-message role="status" aria-live="polite" hidden></p>
+                <p class="booking-message" data-booking-message role="status" aria-live="polite" aria-atomic="true" hidden></p>
                 <button class="inquiry-btn" type="submit">${translate("bookingSubmit")}</button>
             </form>`;
 
     return `
         <article class="listing-card">
-            ${image}
+            <div class="listing-media">${image}</div>
             <div class="${listingContentClass}">
-                <h3>${escapeHtml(listing.title)}</h3>
-                <p class="listing-category">${escapeHtml(translatedCategory)}</p>
+                <div class="listing-heading">
+                    <p class="listing-category">${escapeHtml(translatedCategory)}</p>
+                    <h3>${escapeHtml(listing.title)}</h3>
+                </div>
                 <p class="listing-description">${escapeHtml(listing.description)}</p>
-                <p class="listing-location"><strong>${translate("locationLabel")}</strong> ${escapeHtml(listing.location)}</p>
-                ${price}
-                ${availability}
+                <div class="listing-details">
+                    <p class="listing-location"><strong>${translate("locationLabel")}</strong> ${escapeHtml(listing.location)}</p>
+                    ${availability}
+                    ${price}
+                </div>
                 ${availableDates}
                 ${bookingForm}
             </div>
         </article>`;
+}
+
+function setBookingFeedback(statusMessage, translationKey, state) {
+    statusMessage.textContent = translate(translationKey);
+    statusMessage.className = `booking-message is-${state}`;
+    statusMessage.hidden = false;
+}
+
+async function getBookingErrorTranslationKey(error) {
+    const response = error?.context;
+    const status = Number(response?.status);
+
+    if (response && typeof response.clone === "function") {
+        let payload;
+        try {
+            payload = await response.clone().json();
+        } catch (parseError) {
+            console.warn("Could not parse the booking service error response.", parseError);
+        }
+
+        if (typeof payload?.error === "string" &&
+            Object.prototype.hasOwnProperty.call(bookingErrorTranslationKeys, payload.error)) {
+            return bookingErrorTranslationKeys[payload.error];
+        }
+    }
+
+    if (status === 404) {
+        return "bookingListingUnavailable";
+    }
+    if (status === 409) {
+        return "availabilityUnavailable";
+    }
+    if (status === 413) {
+        return "bookingRequestTooLarge";
+    }
+    if (status === 429) {
+        return "bookingRateLimited";
+    }
+    if (status === 400 || status === 422) {
+        return "bookingServerValidationError";
+    }
+    if (status >= 400) {
+        return "bookingServerFailure";
+    }
+
+    const errorName = String(error?.name || "");
+    const errorMessage = String(error?.message || "").toLowerCase();
+    if (errorName === "FunctionsFetchError" ||
+        (errorName === "TypeError" && /(fetch|network|load)/.test(errorMessage))) {
+        return "bookingNetworkFailure";
+    }
+
+    return "bookingServerFailure";
 }
 
 async function submitBooking(event) {
@@ -698,7 +839,14 @@ async function submitBooking(event) {
     }
 
     event.preventDefault();
+    const submitButton = form.querySelector('button[type="submit"]');
+    const statusMessage = form.querySelector("[data-booking-message]");
+    if (form.dataset.submitting === "true") {
+        return;
+    }
+
     if (!form.reportValidity()) {
+        setBookingFeedback(statusMessage, "bookingClientValidation", "error");
         return;
     }
 
@@ -707,19 +855,18 @@ async function submitBooking(event) {
         return;
     }
 
-    const submitButton = form.querySelector('button[type="submit"]');
-    const statusMessage = form.querySelector("[data-booking-message]");
     const formData = new FormData(form);
     if (formData.get("website")) {
         return;
     }
 
+    form.dataset.submitting = "true";
     submitButton.disabled = true;
     submitButton.textContent = translate("bookingSubmitting");
-    statusMessage.hidden = true;
+    setBookingFeedback(statusMessage, "bookingSubmitting", "pending");
 
     try {
-        const { error } = await supabase.functions.invoke("submit-booking", {
+        const { data, error } = await supabase.functions.invoke("submit-booking", {
             body: {
                 listing_id: form.dataset.listingId,
                 customer_name: String(formData.get("customer_name") || "").trim(),
@@ -733,20 +880,21 @@ async function submitBooking(event) {
         if (error) {
             throw error;
         }
+        if (data?.ok !== true || typeof data.id !== "string" || !data.id) {
+            throw new Error("Booking service returned an unexpected response.");
+        }
 
         form.reset();
         if (form.dataset.requiresAvailability === "true") {
             updateAvailabilityMessage(form);
         }
-        statusMessage.textContent = translate("bookingSuccess");
-        statusMessage.className = "booking-message is-success";
+        setBookingFeedback(statusMessage, "bookingSuccess", "success");
     } catch (error) {
         console.error("Could not submit booking request.", error);
-        const isUnavailable = error?.context?.status === 409;
-        statusMessage.textContent = translate(isUnavailable ? "availabilityUnavailable" : "bookingFailure");
-        statusMessage.className = "booking-message is-error";
+        const translationKey = await getBookingErrorTranslationKey(error);
+        setBookingFeedback(statusMessage, translationKey, "error");
     } finally {
-        statusMessage.hidden = false;
+        delete form.dataset.submitting;
         submitButton.disabled = false;
         submitButton.textContent = translate("bookingSubmit");
     }
