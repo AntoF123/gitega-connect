@@ -94,6 +94,7 @@ const translations = {
         availabilityNotSet: "Aucune date disponible n’a été renseignée pour le moment.",
         availabilityLoadFailure: "Impossible de charger le calendrier. Actualisez la page pour réessayer.",
         availabilityRequestHelp: "Cette demande ne réserve pas les dates. Le prestataire doit confirmer.",
+        houseRentalDateHelp: "Les dates de location demandées restent à confirmer par le prestataire.",
         availabilityRangesLabel: "Dates disponibles :",
         bookingMessage: "Message (facultatif)",
         bookingSubmit: "Envoyer la demande",
@@ -193,6 +194,7 @@ const translations = {
         availabilityNotSet: "Nta matariki aboneka yashizweho ubu.",
         availabilityLoadFailure: "Ntitwashoboye kuronka ikirangamisi. Subiramwo urupapuro wongere ugerageze.",
         availabilityRequestHelp: "Ubu busabe ntibubika amatariki. Uwutanga igikorwa ategerezwa kubyemeza.",
+        houseRentalDateHelp: "Amatariki yo gukotesha asabwe arindiriye kwemezwa n'uwutanga inzu.",
         availabilityRangesLabel: "Amatariki aboneka:",
         bookingMessage: "Ubutumwa (si ngombwa)",
         bookingSubmit: "Rungika ubusabe",
@@ -292,6 +294,7 @@ const translations = {
         availabilityNotSet: "Hakuna tarehe za upatikanaji zilizowekwa kwa sasa.",
         availabilityLoadFailure: "Imeshindwa kupakia kalenda. Onyesha upya ukurasa ujaribu tena.",
         availabilityRequestHelp: "Ombi hili halihifadhi tarehe. Mtoa huduma lazima athibitishe.",
+        houseRentalDateHelp: "Tarehe za kukodisha zilizoombwa zinasubiri uthibitisho wa mtoa huduma.",
         availabilityRangesLabel: "Tarehe zinazopatikana:",
         bookingMessage: "Ujumbe (si lazima)",
         bookingSubmit: "Tuma ombi",
@@ -391,6 +394,7 @@ const translations = {
         availabilityNotSet: "No available dates have been added yet.",
         availabilityLoadFailure: "We couldn't load the calendar. Refresh the page to try again.",
         availabilityRequestHelp: "This request does not reserve the dates. The provider must confirm.",
+        houseRentalDateHelp: "Requested rental dates are pending provider confirmation.",
         availabilityRangesLabel: "Available dates:",
         bookingMessage: "Message (optional)",
         bookingSubmit: "Send request",
@@ -645,6 +649,8 @@ function createListingCard(listing) {
         ? "listing-content"
         : "listing-content listing-content-no-availability";
     const requiresAvailability = ["cars", "hotels"].includes(listing.category);
+    const isHouseRental = listing.category === "houses";
+    const requiresDateRange = requiresAvailability || isHouseRental;
     const availableDates = requiresAvailability && listing.availabilityRanges.length
         ? `<p class="listing-availability-dates"><strong>${translate("availabilityRangesLabel")}</strong> ${escapeHtml(formatAvailabilityRanges(listing.availabilityRanges))}</p>`
         : "";
@@ -653,8 +659,12 @@ function createListingCard(listing) {
                 <label>${translate("bookingEndDate")}<input name="end_date" type="date" min="${new Date().toISOString().slice(0, 10)}" required></label>
                 <p class="booking-message availability-message" data-availability-message role="status" aria-live="polite">${translate(listing.availabilityLoadError ? "availabilityLoadFailure" : listing.availabilityRanges.length ? "availabilityPrompt" : "availabilityNotSet")}</p>
                 <p class="availability-request-help">${translate("availabilityRequestHelp")}</p>`
-        : `<label>${translate("preferredDate")}<input name="preferred_date" type="date"></label>`;
-    const bookingForm = `<form class="booking-form" aria-label="${escapeHtml(translate("bookingFormAria", { title: listing.title }))}" data-listing-id="${escapeHtml(listing.id)}" data-requires-availability="${requiresAvailability}">
+        : isHouseRental
+            ? `<label>${translate("bookingStartDate")}<input name="start_date" type="date" min="${new Date().toISOString().slice(0, 10)}" required></label>
+                <label>${translate("bookingEndDate")}<input name="end_date" type="date" min="${new Date().toISOString().slice(0, 10)}" required></label>
+                <p class="availability-request-help">${translate("houseRentalDateHelp")}</p>`
+            : `<label>${translate("preferredDate")}<input name="preferred_date" type="date"></label>`;
+    const bookingForm = `<form class="booking-form" aria-label="${escapeHtml(translate("bookingFormAria", { title: listing.title }))}" data-listing-id="${escapeHtml(listing.id)}" data-requires-availability="${requiresAvailability}" data-has-date-range="${requiresDateRange}">
                 <h4>${translate("requestBooking")}</h4>
                 <label>${translate("customerName")}<input name="customer_name" type="text" maxlength="120" autocomplete="name" required></label>
                 <label>${translate("customerWhatsApp")}<input name="customer_whatsapp" type="tel" maxlength="24" autocomplete="tel" inputmode="tel" required></label>
@@ -833,7 +843,7 @@ async function loadPublishedListings() {
 searchInput.addEventListener("input", renderListings);
 listingGrid.addEventListener("change", (event) => {
     const form = event.target.closest(".booking-form");
-    if (!form || form.dataset.requiresAvailability !== "true") {
+    if (!form || form.dataset.hasDateRange !== "true") {
         return;
     }
 
@@ -842,7 +852,9 @@ listingGrid.addEventListener("change", (event) => {
             ? addUtcDays(event.target.value, 1)
             : new Date().toISOString().slice(0, 10);
     }
-    updateAvailabilityMessage(form);
+    if (form.dataset.requiresAvailability === "true") {
+        updateAvailabilityMessage(form);
+    }
 });
 listingGrid.addEventListener("submit", submitBooking);
 searchInput.addEventListener("keydown", (event) => {
